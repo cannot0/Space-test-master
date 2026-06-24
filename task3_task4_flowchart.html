@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>任务三、任务四开发整合流程图</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --line: #d8e0ea;
+      --blue: #2563eb;
+      --cyan: #0891b2;
+      --green: #16a34a;
+      --orange: #ea580c;
+      --purple: #7c3aed;
+      --red: #dc2626;
+      --soft-blue: #eff6ff;
+      --soft-green: #ecfdf5;
+      --soft-orange: #fff7ed;
+      --soft-purple: #f5f3ff;
+      --soft-red: #fef2f2;
+      --dark: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a 58%, #0891b2);
+      color: white;
+      padding: 42px 7vw 36px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      letter-spacing: .03em;
+    }
+
+    header p {
+      margin: 6px 0;
+      color: #dbeafe;
+      max-width: 980px;
+    }
+
+    main {
+      padding: 28px 7vw 56px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin: 20px 0;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, .06);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      border-left: 6px solid var(--blue);
+      padding-left: 12px;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 19px;
+      color: #0f172a;
+    }
+
+    p {
+      margin: 8px 0;
+    }
+
+    .note {
+      background: #f8fafc;
+      border-left: 5px solid var(--cyan);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .ok {
+      background: var(--soft-green);
+      border-left: 5px solid var(--green);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .warn {
+      background: var(--soft-red);
+      border-left: 5px solid var(--red);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+
+    .tag-blue { background: var(--soft-blue); color: var(--blue); border: 1px solid #bfdbfe; }
+    .tag-green { background: var(--soft-green); color: var(--green); border: 1px solid #bbf7d0; }
+    .tag-orange { background: var(--soft-orange); color: var(--orange); border: 1px solid #fed7aa; }
+    .tag-purple { background: var(--soft-purple); color: var(--purple); border: 1px solid #ddd6fe; }
+    .tag-red { background: var(--soft-red); color: var(--red); border: 1px solid #fecaca; }
+
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px auto;
+      max-width: 980px;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .box {
+      min-width: 190px;
+      max-width: 260px;
+      flex: 1 1 190px;
+      border: 1px solid #bfdbfe;
+      background: var(--soft-blue);
+      color: #172554;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .box small {
+      display: block;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .box.green {
+      background: var(--soft-green);
+      border-color: #bbf7d0;
+      color: #14532d;
+    }
+
+    .box.orange {
+      background: var(--soft-orange);
+      border-color: #fed7aa;
+      color: #7c2d12;
+    }
+
+    .box.purple {
+      background: var(--soft-purple);
+      border-color: #ddd6fe;
+      color: #4c1d95;
+    }
+
+    .box.red {
+      background: var(--soft-red);
+      border-color: #fecaca;
+      color: #7f1d1d;
+    }
+
+    .arrow-down {
+      text-align: center;
+      color: var(--muted);
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .arrow-right {
+      color: var(--muted);
+      font-weight: 900;
+      align-self: center;
+      font-size: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eff6ff;
+      color: #172554;
+      text-align: left;
+      font-weight: 800;
+    }
+
+    code, pre {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      background: var(--dark);
+      color: #e2e8f0;
+      border-radius: 10px;
+    }
+
+    code {
+      padding: 2px 6px;
+      font-size: 90%;
+    }
+
+    pre {
+      padding: 14px 16px;
+      overflow-x: auto;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    ul, ol {
+      margin: 8px 0 8px 24px;
+      padding: 0;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    footer {
+      color: var(--muted);
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      header h1 {
+        font-size: 26px;
+      }
+
+      main {
+        padding: 20px 4vw;
+      }
+
+      section {
+        padding: 18px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .box {
+        max-width: none;
+      }
+
+      table {
+        font-size: 14px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      header {
+        background: #fff;
+        color: #000;
+        border-bottom: 2px solid #000;
+      }
+
+      header p {
+        color: #333;
+      }
+
+      section {
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>任务三、任务四开发整合流程图</h1>
+    <p><strong>项目：</strong>Ulysses Space Station：太空站逃脱</p>
+    <p><strong>当前阶段：</strong>任务一和任务二完成基础验收后，进入任务三场景整合与任务四 UI / 音效 / 展示优化。</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. 当前结论</h2>
+      <div class="ok">
+        <strong>结论：</strong>任务三不是重新写谜题逻辑，而是在 <code>CampaignA_Final.unity</code> 主场景副本里，把任务二已经完成的交互谜题安装到合适位置，并优化路线、线索、灯光和太空站氛围。
+      </div>
+      <div class="note">
+        <strong>任务四：</strong>在任务三场景基础上接入开始菜单、HUD、倒计时、任务提示、交互提示、成功失败结算、音效和报告截图。
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 四个任务之间的关系</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="tag tag-blue">任务一</span>流程系统</h3>
+          <p>负责 <code>GameManager</code>、倒计时、任务状态、成功失败、评分和结算数据。</p>
+        </div>
+        <div class="card">
+          <h3><span class="tag tag-green">任务二</span>交互与谜题</h3>
+          <p>负责 E 键交互、开关、按钮、密码盘、门、逃生触发区等真实交互链路。</p>
+        </div>
+        <div class="card">
+          <h3><span class="tag tag-orange">任务三</span>场景布置与美化</h3>
+          <p>负责在主场景副本中布置电力区、控制室、线索区、逃生舱区，并优化视觉效果。</p>
+        </div>
+        <div class="card">
+          <h3><span class="tag tag-purple">任务四</span>UI / 音效 / 展示</h3>
+          <p>负责菜单、HUD、交互提示、倒计时显示、结算界面、音效、截图、报告和演示材料。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 项目开发整合流程图</h2>
+
+      <div class="flow">
+        <div class="flow-row">
+          <div class="box">
+            任务一：流程系统
+            <small>GameManager / Timer / Objective / Result</small>
+          </div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box green">
+            任务二：交互与谜题系统
+            <small>E 键交互 / 开关 / 按钮 / 密码盘 / 门 / EscapeZone</small>
+          </div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box orange">
+            任务三：主场景副本布置
+            <small>CampaignA_Final.unity</small>
+          </div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box purple">
+            任务四：UI / 音效 / 展示优化
+            <small>MainMenu / HUD / 倒计时 / 任务提示 / 结算界面 / 音效</small>
+          </div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box red">
+            组长最终整合验收
+            <small>完整 Play Mode 测试并打包 Windows exe</small>
+          </div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>阶段</th>
+            <th>主要动作</th>
+            <th>验收点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>任务一</td>
+            <td>提供游戏状态、倒计时、任务进度、成功失败接口。</td>
+            <td>能开始游戏、倒计时、记录谜题完成、触发成功失败。</td>
+          </tr>
+          <tr>
+            <td>任务二</td>
+            <td>提供可交互 prefab 和真实交互链路。</td>
+            <td>开关、按钮、密码盘、门、EscapeZone 能正常触发。</td>
+          </tr>
+          <tr>
+            <td>任务三</td>
+            <td>把任务二物体放入主场景副本，布置路线、线索、灯光。</td>
+            <td>玩家能按路线走完电力区、控制区、线索区、逃生舱区。</td>
+          </tr>
+          <tr>
+            <td>任务四</td>
+            <td>接入 UI、音效、菜单、HUD、结算和展示材料。</td>
+            <td>开始菜单、任务提示、倒计时、结算界面、音效都正常。</td>
+          </tr>
+          <tr>
+            <td>最终整合</td>
+            <td>组长统一检查并打包。</td>
+            <td>能启动、能移动、能交互、能解谜、能成功或失败结算。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. 任务三内部流程图</h2>
+
+      <div class="flow">
+        <div class="flow-row">
+          <div class="box orange">打开主场景副本<small>CampaignA_Final.unity</small></div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box orange">确定玩家出生点<small>PlayerSpawnPoint</small></div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box orange">规划主路线<small>出生舱 → 走廊 → 电力区 → 控制区 → 线索区 → 逃生舱</small></div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box">PowerPuzzlePoint</div>
+          <div class="box">AlarmConsolePoint</div>
+          <div class="box">PasswordKeypadPoint</div>
+          <div class="box">EscapeDoorPoint</div>
+          <div class="box">EscapeZonePoint</div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box green">放置任务二交互物体<small>电力开关 / 警报按钮 / 密码盘 / 逃生门 / EscapeZone</small></div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box purple">添加环境线索<small>A → C → B，Red → Blue → Yellow → Green，7426</small></div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box red">优化场景表现<small>灯光 / 指示牌 / 管道 / 箱子 / 电缆 / 控制台 / 逃生舱氛围</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. 玩家实际游玩流程图</h2>
+
+      <div class="flow">
+        <div class="flow-row">
+          <div class="box">开始菜单</div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box">进入太空站<small>GameManager 开始游戏，倒计时开始</small></div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box green">当前任务：恢复电力<small>电力谜题：A → C → B</small></div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box green">PowerPuzzle 完成</div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box orange">当前任务：解除警报<small>警报谜题：Red → Blue → Yellow → Green</small></div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box orange">AlarmPuzzle 完成</div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box purple">当前任务：寻找逃生密码<small>查看线索区，得到密码 7426</small></div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box purple">当前任务：打开逃生舱<small>输入 7426 → Submit</small></div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box green">EscapeDoor 打开</div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box green">进入 EscapeZone</div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="flow-row">
+          <div class="box red">成功结算界面</div>
+        </div>
+      </div>
+
+      <div class="warn">
+        <strong>失败分支：</strong>如果倒计时归零，则触发 <code>GameFail</code>，进入失败结算界面。
+      </div>
+    </section>
+
+    <section>
+      <h2>6. 任务三场景布置清单</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>区域</th>
+            <th>需要布置的内容</th>
+            <th>主要挂点 / 物体名</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>出生舱</td>
+            <td>出生点、操作提示、任务目标说明。</td>
+            <td><code>PlayerSpawnPoint</code>、<code>OperationHintBoard</code></td>
+          </tr>
+          <tr>
+            <td>主走廊</td>
+            <td>方向指示牌、警报灯、管道、箱子、电缆。</td>
+            <td><code>DirectionSigns</code>、<code>WarningLights</code></td>
+          </tr>
+          <tr>
+            <td>电力区</td>
+            <td>电源箱、三开关、电源核心、电缆、ACB 线索牌。</td>
+            <td><code>PowerPuzzlePoint</code>、<code>PowerCore</code></td>
+          </tr>
+          <tr>
+            <td>控制区</td>
+            <td>警报控制台、四色按钮、警报屏幕、红色警报灯、颜色线索。</td>
+            <td><code>AlarmConsolePoint</code>、<code>AlarmScreen</code></td>
+          </tr>
+          <tr>
+            <td>线索区</td>
+            <td>船员日志、储物柜编号、终端提示，给出 7426。</td>
+            <td><code>PasswordCluePoint</code>、<code>CrewTerminal</code></td>
+          </tr>
+          <tr>
+            <td>逃生舱区</td>
+            <td>密码盘、逃生门、EscapeZone、终点灯光、逃生舱模型。</td>
+            <td><code>PasswordKeypadPoint</code>、<code>EscapeDoorPoint</code>、<code>EscapeZonePoint</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>7. 任务四接入清单</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>模块</th>
+            <th>内容</th>
+            <th>对接来源</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>开始菜单</td>
+            <td>开始游戏、操作说明、退出程序。</td>
+            <td>进入 <code>CampaignA_Final.unity</code></td>
+          </tr>
+          <tr>
+            <td>HUD</td>
+            <td>当前任务、倒计时、交互提示。</td>
+            <td>读取 <code>ObjectiveManager</code>、<code>TimerManager</code>、交互提示事件。</td>
+          </tr>
+          <tr>
+            <td>结算界面</td>
+            <td>成功 / 失败、用时、完成谜题数、评分、返回菜单。</td>
+            <td>读取 <code>GameManager</code> 和 <code>ResultManager</code>。</td>
+          </tr>
+          <tr>
+            <td>音效</td>
+            <td>按钮音、开关音、错误音、正确音、警报音、开门音、成功失败音。</td>
+            <td>由交互事件或游戏状态事件触发。</td>
+          </tr>
+          <tr>
+            <td>展示材料</td>
+            <td>截图、报告、演示视频、操作说明。</td>
+            <td>基于最终 Play Mode 或打包程序录制。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>8. 最终验收流程</h2>
+      <pre>1. 打开 CampaignA_Final.unity
+2. 点击 Play
+3. 检查玩家能移动、转向、交互
+4. 检查倒计时和当前任务显示
+5. 完成电力谜题：A → C → B
+6. 完成警报谜题：Red → Blue → Yellow → Green
+7. 在线索区获得密码：7426
+8. 密码盘输入：7426 → Submit
+9. 逃生门打开
+10. 进入 EscapeZone
+11. 出现成功结算界面
+12. 等待倒计时归零，检查失败结算界面
+13. 打包 Windows exe 并在 Windows10/11 上运行测试</pre>
+    </section>
+
+    <section>
+      <h2>9. 一句话总览</h2>
+      <div class="ok">
+        <strong>任务一管流程，任务二管交互，任务三管场景摆放和美化，任务四管 UI 音效展示，组长管最终合并和打包。</strong>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    本页面用于《Ulysses Space Station：太空站逃脱》任务三、任务四开发沟通与验收。
+  </footer>
+</body>
+</html>

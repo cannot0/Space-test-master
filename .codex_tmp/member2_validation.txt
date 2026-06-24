@@ -1,0 +1,17 @@
+﻿ROOT=D:\Unity\Projects\Space-test-master TEMP=D:\Unity\Projects\Space-test-master\.codex_tmp TMP=D:\Unity\Projects\Space-test-master\.codex_tmp UNITY_VERSION=2019.3.7f1 UNITY_EXE=D:\Unity\Editors\2019.3.7f1\Editor\Unity.exe UNITY_BATCHMODE_RUN=False (unsafe: would write Library/profile caches outside .codex_tmp) RUNTIME_ROSLYN_COMPILE=PASS EDITOR_BUILDER_ROSLYN_COMPILE=PASS MEMBER2_COMPILER_WARNINGS=NONE EXISTING_CORE_WARNING=GameManager.startAutomatically serialized field only GIT_EXISTS=False INTERACTION_TEST_SCENE_GENERATED=False PROJECTSETTINGS_MODIFIED=False PACKAGES_MODIFIED=False BUILD_SETTINGS_MODIFIED=False SOURCE_SCENES_MODIFIED=False TARGET_FILES:
+Assets/_Project/Scripts/Interaction/IInteractable.cs
+Assets/_Project/Scripts/Interaction/IInteractInput.cs
+Assets/_Project/Scripts/Interaction/KeyboardInteractInput.cs
+Assets/_Project/Scripts/Interaction/PlayerInteractor.cs
+Assets/_Project/Scripts/Interaction/InteractableBase.cs
+Assets/_Project/Scripts/Interaction/DoorController.cs
+Assets/_Project/Scripts/Interaction/ButtonController.cs
+Assets/_Project/Scripts/Interaction/SwitchController.cs
+Assets/_Project/Scripts/Interaction/KeypadController.cs
+Assets/_Project/Scripts/Interaction/KeypadButton.cs
+Assets/_Project/Scripts/Interaction/PowerSequencePuzzle.cs
+Assets/_Project/Scripts/Interaction/AlarmSequencePuzzle.cs
+Assets/_Project/Scripts/Interaction/EscapeZoneTrigger.cs
+Assets/_Project/Docs/InteractionGuide.md
+Assets/_Project/Docs/PuzzleSolution.md
+Assets/_Project/Editor/InteractionTestSceneBuilder.cs

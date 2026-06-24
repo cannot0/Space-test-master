@@ -1,0 +1,17 @@
+﻿UNITY_VERSION=2019.3.7f1
+RUNTIME_COMPILE=PASS
+EDITOR_COMPILE=PASS
+MODIFIED=Assets/_Project/Editor/InteractionTestSceneBuilder.cs
+MODIFIED=Assets/_Project/Scripts/InteractionTest/SimpleTestPlayerController.cs
+MODIFIED_AND_RETAINED=Assets/_Project/Scripts/InteractionTest/InteractionTestRuntime.cs
+OFFICIAL_E_CHAIN=KeyboardInteractInput -> PlayerInteractor -> IInteractable
+TEST_RUNTIME_MUTATES_FLOW=NO
+HDRP_MATERIALS=Persistent HDRP/Unlit assets generated under Assets/_Project/Materials/InteractionTest
+SCENE_LAYOUT=Power(-7,5), Alarm(0,11), Password(7,17), Escape(0,25)
+MENU=Tools > Space Station > Create Interaction Test Scene
+UNITY_SCENE_REGENERATION_NOT_RUN=Must run menu in Editor
+PROJECT_SETTINGS_MODIFIED=NO
+BUILD_SETTINGS_MODIFIED=NO
+PACKAGES_MODIFIED=NO
+LIBRARY_PACKAGECACHE_MODIFIED=NO
+SOURCE_SCENES_MODIFIED=NO

@@ -1,0 +1,14 @@
+﻿MENU=Tools > Space Station > Create Interaction Test Scene
+RUNTIME_COMPILE=PASS (only existing GameManager serialized-field warning)
+EDITOR_COMPILE=PASS
+MANAGER_ROOT_OBJECTS=GameManager, TimerManager, ObjectiveManager, ResultManager
+PLAYER_COMPONENTS=CharacterController, KeyboardInteractInput, PlayerInteractor, SimpleTestPlayerController
+PLAYER_CAMERA=child localPosition(0,1.6,0) localRotation(0,0,0)
+INTERACTION=E through KeyboardInteractInput read by PlayerInteractor
+MOVEMENT=WASD + mouse look + Esc unlock + click lock
+GROUND_COVERS_PLAYER_AND_PUZZLES=YES
+EXISTING_SCENE_REQUIRES_REGENERATION=YES
+PROJECT_SETTINGS_MODIFIED=NO
+BUILD_SETTINGS_MODIFIED=NO
+PACKAGES_MODIFIED=NO
+SOURCE_SCENES_MODIFIED=NO

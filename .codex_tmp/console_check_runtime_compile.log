@@ -1,0 +1,1 @@
+﻿Assets\_Project\Scripts\Core\GameManager.cs(24,18): warning CS0649: 从未对字段“GameManager.startAutomatically”赋值，字段将一直保持其默认值 false

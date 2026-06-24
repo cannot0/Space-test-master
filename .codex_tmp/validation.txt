@@ -1,0 +1,7 @@
+﻿ROOT=D:\Unity\Projects\Space-test-master TEMP=D:\Unity\Projects\Space-test-master\.codex_tmp TMP=D:\Unity\Projects\Space-test-master\.codex_tmp UNITY_VERSION=2019.3.7f1 GIT_EXISTS=False DIRECT_UNITY_EDITOR_FOUND=False DIRECT_TEST_SCENE_EXISTS=False VALIDATION=Static checks passed; Unity Editor compile pending. FILES:
+Assets/_Project/Scripts/Core/GameManager.cs
+Assets/_Project/Scripts/Core/TimerManager.cs
+Assets/_Project/Scripts/Core/ObjectiveManager.cs
+Assets/_Project/Scripts/Core/ResultManager.cs
+Assets/_Project/Docs/GameFlow.md
+Assets/_Project/Editor/PuzzleFlowTestSceneBuilder.cs

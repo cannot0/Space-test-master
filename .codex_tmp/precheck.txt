@@ -1,0 +1,11 @@
+﻿ROOT=D:\Unity\Projects\Space-test-master
+UNITY_PROJECT=True
+TEMP=D:\Unity\Projects\Space-test-master\.codex_tmp
+TMP=D:\Unity\Projects\Space-test-master\.codex_tmp
+GIT_EXISTS=False
+CORE_EXISTS=False
+PROJECT_VERSION:
+m_EditorVersion: 2019.3.7f1
+m_EditorVersionWithRevision: 2019.3.7f1 (6437fd74d35d)
+CLASS_MATCHES:
+

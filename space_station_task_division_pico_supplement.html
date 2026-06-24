@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>太空站逃脱虚拟现实应用项目分工方案（含 PICO 接入补充）</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --line: #d8e0ea;
+      --blue: #2563eb;
+      --cyan: #0891b2;
+      --green: #16a34a;
+      --orange: #ea580c;
+      --red: #dc2626;
+      --purple: #7c3aed;
+      --gray: #334155;
+      --soft-blue: #eaf2ff;
+      --soft-green: #ecfdf5;
+      --soft-orange: #fff7ed;
+      --soft-purple: #f5f3ff;
+      --soft-red: #fef2f2;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a 55%, #0891b2);
+      color: #fff;
+      padding: 42px 7vw 36px;
+    }
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      letter-spacing: .03em;
+    }
+    header p { margin: 6px 0; color: #dbeafe; }
+    main { padding: 28px 7vw 56px; max-width: 1280px; margin: 0 auto; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin: 20px 0;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, .06);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      border-left: 6px solid var(--blue);
+      padding-left: 12px;
+    }
+    h3 { margin: 22px 0 10px; font-size: 19px; color: #0f172a; }
+    h4 { margin: 16px 0 8px; color: #1e3a8a; }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 8px 24px; padding: 0; }
+    li { margin: 5px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 15px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+    th {
+      background: #eff6ff;
+      color: #172554;
+      text-align: left;
+      font-weight: 700;
+    }
+    code, pre {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+    }
+    code { padding: 2px 6px; font-size: 90%; }
+    pre { padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+    .p0 { background: var(--soft-red); color: var(--red); border: 1px solid #fecaca; }
+    .p1 { background: var(--soft-orange); color: var(--orange); border: 1px solid #fed7aa; }
+    .p2 { background: var(--soft-green); color: var(--green); border: 1px solid #bbf7d0; }
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .role-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fff;
+    }
+    .role-card h3 { margin-top: 0; }
+    .leader { border-top: 5px solid var(--gray); }
+    .member1 { border-top: 5px solid var(--blue); }
+    .member2 { border-top: 5px solid var(--green); }
+    .member3 { border-top: 5px solid var(--orange); }
+    .member4 { border-top: 5px solid var(--purple); }
+    .note {
+      background: #f8fafc;
+      border-left: 5px solid var(--cyan);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    .warn {
+      background: var(--soft-red);
+      border-left: 5px solid var(--red);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    .ok {
+      background: var(--soft-green);
+      border-left: 5px solid var(--green);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .step {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 700;
+    }
+    .arrow { color: var(--muted); align-self: center; font-weight: 800; }
+    .owner {
+      font-weight: 800;
+      color: #0f172a;
+    }
+    footer {
+      color: var(--muted);
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+    }
+    @media (max-width: 860px) {
+      .role-grid { grid-template-columns: 1fr; }
+      header h1 { font-size: 26px; }
+      main { padding: 20px 4vw; }
+      section { padding: 18px; }
+      table { font-size: 14px; }
+    }
+    @media print {
+      body { background: #fff; }
+      header { background: #fff; color: #000; border-bottom: 2px solid #000; }
+      header p { color: #333; }
+      section { box-shadow: none; page-break-inside: avoid; }
+      a { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>《Ulysses Space Station：太空站逃脱》虚拟现实应用项目分工方案</h1>
+    <p><strong>项目方向：</strong>虚拟现实应用设计，优先做 Windows10/11 可运行程序；PICO/头显 VR 作为可选加分，不作为主线风险项。</p>
+    <p><strong>分工模式：</strong>组长负责集成与验收，四名成员并行完成四个互不冲突的子任务。</p>
+    <p><strong>补充版本：</strong>已加入后续接入 PICO/VR 头显的开发规范，便于 Windows Demo 完成后迁移。</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. 结论：四个子任务可以并行做</h2>
+      <p>可以并行。四名成员不要同时修改同一个主场景、同一个脚本或同一个 prefab，而是分别在自己的测试场景和负责文件夹中开发。组长每天把可运行的模块集成到最终主场景。</p>
+      <div class="ok">
+        <strong>主线策略：</strong>不强制升级 Unity，不强制先做头显 VR。先保留源项目稳定性，在源项目基础上新增 <code>Assets/_Project/</code> 工作区，做 Windows 端第一人称沉浸式虚拟现实解谜应用。
+      </div>
+      <div class="flow">
+        <span class="step">开始菜单</span><span class="arrow">→</span>
+        <span class="step">进入太空站</span><span class="arrow">→</span>
+        <span class="step">倒计时</span><span class="arrow">→</span>
+        <span class="step">电力谜题</span><span class="arrow">→</span>
+        <span class="step">警报谜题</span><span class="arrow">→</span>
+        <span class="step">密码门禁</span><span class="arrow">→</span>
+        <span class="step">逃脱结算</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 总体分工表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>人员</th>
+            <th>角色</th>
+            <th>主要负责内容</th>
+            <th>是否直接改主场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="owner">组长</span></td>
+            <td>集成、统筹、打包、验收</td>
+            <td>统一版本、创建工程副本、维护最终主场景、合并四个模块、打包 exe、检查最终提交材料。</td>
+            <td>可以，但只改 <code>CampaignA_Final.unity</code>。</td>
+          </tr>
+          <tr>
+            <td><span class="owner">成员 1</span></td>
+            <td>游戏流程与任务系统</td>
+            <td>GameManager、倒计时、任务追踪、谜题状态、成功失败、评分。</td>
+            <td>不直接改主场景，只在 <code>PuzzleFlow_TestScene</code> 测试。</td>
+          </tr>
+          <tr>
+            <td><span class="owner">成员 2</span></td>
+            <td>交互系统与谜题实现</td>
+            <td>第一人称交互、E 键检测、按钮、开关、门、密码盘、交互反馈。</td>
+            <td>不直接改主场景，只在 <code>Interaction_TestScene</code> 测试。</td>
+          </tr>
+          <tr>
+            <td><span class="owner">成员 3</span></td>
+            <td>场景设计与模型美化</td>
+            <td>太空站路线、电力室、控制室、逃生舱、线索牌、灯光氛围、模型布置。</td>
+            <td>不直接改主场景，只提交场景布局副本或 prefab。</td>
+          </tr>
+          <tr>
+            <td><span class="owner">成员 4</span></td>
+            <td>UI、音效、报告与展示</td>
+            <td>菜单、HUD、任务提示、倒计时显示、结算界面、音效、截图、报告、视频。</td>
+            <td>不直接改主场景，只在 <code>UI_TestScene</code> 测试。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. 与源项目不冲突的修改原则</h2>
+      <div class="warn">
+        <strong>禁止操作：</strong>不要直接删除源项目原有场景、材质、prefab、脚本；不要直接覆盖源项目的 <code>CampaignA</code>、<code>Tutorial</code>、<code>menu</code> 原场景；不要所有人同时修改同一个 Unity 场景文件。
+      </div>
+      <h3>3.1 推荐工程结构</h3>
+      <pre>Assets/
+  _Project/
+    Scenes/
+      MainMenu.unity
+      CampaignA_Final.unity
+      PuzzleFlow_TestScene.unity
+      Interaction_TestScene.unity
+      SceneDesign_TestScene.unity
+      UI_TestScene.unity
+
+    Scripts/
+      Core/
+      Interaction/
+      UI/
+      Scene/
+
+    Prefabs/
+      Interactables/
+      Environment/
+      UI/
+
+    Materials/
+    Audio/
+    Docs/
+    DemoScreenshots/</pre>
+      <h3>3.2 源项目保护规则</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>内容</th>
+            <th>处理方式</th>
+            <th>原因</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>源项目原场景</td>
+            <td>只读参考；复制一份到 <code>_Project/Scenes/CampaignA_Final.unity</code> 后再改。</td>
+            <td>保留原项目复现证据，避免改坏无法回退。</td>
+          </tr>
+          <tr>
+            <td>源项目原脚本</td>
+            <td>尽量不直接改；新增脚本放进 <code>_Project/Scripts/</code>。</td>
+            <td>降低脚本依赖冲突。</td>
+          </tr>
+          <tr>
+            <td>源项目原 prefab</td>
+            <td>需要修改时先复制到 <code>_Project/Prefabs/</code>。</td>
+            <td>保留原 prefab，防止引用丢失。</td>
+          </tr>
+          <tr>
+            <td>Build Settings</td>
+            <td>只由组长最终修改。</td>
+            <td>避免多人改变场景顺序导致打包异常。</td>
+          </tr>
+          <tr>
+            <td>Project Settings</td>
+            <td>只由组长最终修改。</td>
+            <td>避免输入、画质、平台设置混乱。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. 组长任务：集成、统筹、打包、验收</h2>
+      <p>组长不是单纯“整理文件”，而是负责让四个人的模块最后能合成一个可运行、可展示、可提交的完整项目。</p>
+      <h3>4.1 工作内容</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>优先级</th>
+            <th>任务</th>
+            <th>详细说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>建立工程副本</td>
+            <td>保留一份原版工程；另建增强版工程。增强版工程中新增 <code>Assets/_Project/</code> 文件夹。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>统一版本</td>
+            <td>全组使用同一 Unity 版本，优先使用源项目对应版本。不要私自升级主工程。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>创建最终主场景</td>
+            <td>复制源项目主场景，命名为 <code>CampaignA_Final.unity</code>，后续只在该副本上集成。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>每日集成</td>
+            <td>每天收集成员 1-4 的可运行模块，合并进最终主场景并测试。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>打包 Windows 程序</td>
+            <td>输出可运行的 <code>.exe</code> 和 Data 文件夹，确保在 Windows10/11 上能运行。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p1">P1 重要</span></td>
+            <td>风险控制</td>
+            <td>发现脚本冲突、场景引用丢失、prefab 断链时及时回退或隔离问题模块。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p2">P2 加分</span></td>
+            <td>VR 试验分支</td>
+            <td>如果时间充足，单独尝试 OpenXR 或 PICO，不影响 Windows 主线版本。</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>4.2 组长需要提交的内容</h3>
+      <ul>
+        <li><code>Assets/_Project/Scenes/CampaignA_Final.unity</code>：最终主场景。</li>
+        <li><code>Assets/_Project/Scenes/MainMenu.unity</code>：最终开始菜单场景。</li>
+        <li><code>Build/SpaceStationEscape.exe</code> 和对应 Data 文件夹。</li>
+        <li><code>Assets/_Project/Docs/IntegrationLog.md</code>：集成记录，说明每个成员模块如何合并。</li>
+        <li>最终检查清单：能启动、能移动、能交互、能完成谜题、能成功/失败结算。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. 成员 1：游戏流程与任务系统</h2>
+      <p>成员 1 负责“这个应用有没有完整游戏闭环”。成员 1 不负责具体按钮模型，也不负责 UI 美化，只负责逻辑状态。</p>
+      <h3>5.1 工作内容</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>优先级</th>
+            <th>任务</th>
+            <th>详细说明</th>
+            <th>不能做的事</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>GameManager</td>
+            <td>管理游戏状态：未开始、进行中、成功、失败。</td>
+            <td>不要写具体 UI 样式，不要直接控制场景美术。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>倒计时系统</td>
+            <td>默认 5-8 分钟倒计时，时间结束触发失败。</td>
+            <td>不要把倒计时文本写死在脚本里，给 UI 留接口。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>任务系统</td>
+            <td>按流程更新任务：恢复电力、解除警报、寻找密码、打开逃生舱。</td>
+            <td>不要在任务系统里写按钮交互检测。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>谜题状态管理</td>
+            <td>记录 <code>PowerPuzzle</code>、<code>AlarmPuzzle</code>、<code>PasswordPuzzle</code> 是否完成。</td>
+            <td>不要实现具体密码盘按钮，密码盘属于成员 2。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p1">P1 重要</span></td>
+            <td>结算评分</td>
+            <td>根据完成时间、是否超时、谜题完成数量计算评分。</td>
+            <td>不要制作结算界面美术，界面属于成员 4。</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>5.2 统一接口</h3>
+      <pre>// 成员 2 完成谜题后调用
+GameManager.Instance.SolvePuzzle("PowerPuzzle");
+GameManager.Instance.SolvePuzzle("AlarmPuzzle");
+GameManager.Instance.SolvePuzzle("PasswordPuzzle");
+
+// 成员 4 的 UI 读取或监听
+GameManager.Instance.CurrentGameState;
+TimerManager.Instance.RemainingTime;
+ObjectiveManager.Instance.CurrentObjectiveText;
+
+// 成功与失败
+GameManager.Instance.EscapeSuccess();
+GameManager.Instance.GameFail("倒计时结束，逃脱失败");</pre>
+      <h3>5.3 成员 1 需要提交的内容</h3>
+      <ul>
+        <li><code>Assets/_Project/Scripts/Core/GameManager.cs</code></li>
+        <li><code>Assets/_Project/Scripts/Core/TimerManager.cs</code></li>
+        <li><code>Assets/_Project/Scripts/Core/ObjectiveManager.cs</code></li>
+        <li><code>Assets/_Project/Scripts/Core/ResultManager.cs</code></li>
+        <li><code>Assets/_Project/Scenes/PuzzleFlow_TestScene.unity</code></li>
+        <li><code>Assets/_Project/Docs/GameFlow.md</code>：写清楚游戏流程、任务顺序、成功失败条件。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. 成员 2：交互系统与谜题实现</h2>
+      <p>成员 2 负责“玩家能不能操作”。当前主线按 Windows 第一人称做，不先依赖 VR 头显。</p>
+      <h3>6.1 工作内容</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>优先级</th>
+            <th>任务</th>
+            <th>详细说明</th>
+            <th>不能做的事</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>第一人称交互检测</td>
+            <td>玩家看向可交互物体时，显示“按 E 交互”。可用射线检测实现。</td>
+            <td>不要负责 HUD 显示样式，只发出提示内容。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>门交互</td>
+            <td>制作门控制脚本，支持锁定、解锁、开门动画或平移动作。</td>
+            <td>不要直接决定游戏胜负，胜负由成员 1 管。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>按钮与开关</td>
+            <td>支持点击按钮、拉开关、触发电力恢复或警报解除。</td>
+            <td>不要把任务文本写在按钮脚本里。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>密码盘</td>
+            <td>制作数字输入、清除、确认功能，密码正确后调用 <code>SolvePuzzle("PasswordPuzzle")</code>。</td>
+            <td>不要制作最终结算界面。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p1">P1 重要</span></td>
+            <td>交互反馈</td>
+            <td>物体高亮、按钮按下效果、错误音效、正确音效。</td>
+            <td>音效资源可以由成员 4 提供，不要重复导入多份。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p2">P2 加分</span></td>
+            <td>可拾取道具</td>
+            <td>实现简单拾取线索卡、能源模块等道具。</td>
+            <td>不要让道具逻辑阻塞主线流程。</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>6.2 推荐操作方式</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>按键</th>
+            <th>功能</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>WASD</td><td>移动</td></tr>
+          <tr><td>鼠标</td><td>转动视角</td></tr>
+          <tr><td>E</td><td>交互</td></tr>
+          <tr><td>鼠标左键</td><td>点击密码盘按钮或控制台按钮</td></tr>
+          <tr><td>Tab</td><td>显示/隐藏任务面板，可由成员 4 接入</td></tr>
+          <tr><td>Esc</td><td>暂停或返回菜单，可由成员 4 接入</td></tr>
+        </tbody>
+      </table>
+      <h3>6.3 成员 2 需要提交的内容</h3>
+      <ul>
+        <li><code>Assets/_Project/Scripts/Interaction/PlayerInteractor.cs</code></li>
+        <li><code>Assets/_Project/Scripts/Interaction/InteractableBase.cs</code></li>
+        <li><code>Assets/_Project/Scripts/Interaction/DoorController.cs</code></li>
+        <li><code>Assets/_Project/Scripts/Interaction/ButtonController.cs</code></li>
+        <li><code>Assets/_Project/Scripts/Interaction/SwitchController.cs</code></li>
+        <li><code>Assets/_Project/Scripts/Interaction/KeypadController.cs</code></li>
+        <li><code>Assets/_Project/Prefabs/Interactables/Door.prefab</code></li>
+        <li><code>Assets/_Project/Prefabs/Interactables/Button.prefab</code></li>
+        <li><code>Assets/_Project/Prefabs/Interactables/Switch.prefab</code></li>
+        <li><code>Assets/_Project/Prefabs/Interactables/Keypad.prefab</code></li>
+        <li><code>Assets/_Project/Scenes/Interaction_TestScene.unity</code></li>
+        <li><code>Assets/_Project/Docs/InteractionGuide.md</code>：说明每个 prefab 怎么用、怎么绑定事件。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. 成员 3：场景设计与模型美化</h2>
+      <p>成员 3 负责“虚拟场景质量”。评分中有场景模型原创制作、视觉效果、物理模拟效果等内容，所以场景不能只是原项目照搬。</p>
+      <h3>7.1 工作内容</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>优先级</th>
+            <th>任务</th>
+            <th>详细说明</th>
+            <th>不能做的事</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>太空站路线规划</td>
+            <td>规划出生舱、走廊、电力室、控制室、线索区、逃生舱。</td>
+            <td>不要直接改源项目原场景，只改副本或提交 prefab。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>电力室</td>
+            <td>放置电源箱、开关、能量模块、提示牌。</td>
+            <td>不要写具体开关逻辑，逻辑属于成员 2。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>控制室</td>
+            <td>放置控制台、警报按钮、屏幕、红色警报灯。</td>
+            <td>不要把 UI 文字做死在模型材质上，关键提示交给成员 4。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>逃生舱区域</td>
+            <td>放置逃生舱门、密码面板、终点触发区。</td>
+            <td>不要实现胜利判定，胜利由成员 1 管。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p1">P1 重要</span></td>
+            <td>灯光氛围</td>
+            <td>正常灯、应急灯、警报灯、终点区域高亮。</td>
+            <td>不要频繁改全局渲染设置，必要时交给组长统一。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p2">P2 加分</span></td>
+            <td>窗外太空背景</td>
+            <td>加星空、星球、飞船残骸等视觉元素。</td>
+            <td>不要加入过多高面数模型影响运行。</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>7.2 推荐场景结构</h3>
+      <pre>出生舱：剧情开场、操作提示
+走廊：连接各区域，引导玩家移动
+电力室：电力恢复谜题
+控制室：警报解除谜题
+线索区：密码线索、环境叙事
+逃生舱：最终密码门、逃脱结算触发</pre>
+      <h3>7.3 成员 3 需要提交的内容</h3>
+      <ul>
+        <li><code>Assets/_Project/Scenes/SceneDesign_TestScene.unity</code></li>
+        <li><code>Assets/_Project/Prefabs/Environment/PowerRoomObjects.prefab</code></li>
+        <li><code>Assets/_Project/Prefabs/Environment/ControlConsole.prefab</code></li>
+        <li><code>Assets/_Project/Prefabs/Environment/EscapePod.prefab</code></li>
+        <li><code>Assets/_Project/Prefabs/Environment/WarningLight.prefab</code></li>
+        <li><code>Assets/_Project/Materials/</code>：新增或修改后的材质。</li>
+        <li><code>Assets/_Project/Docs/SceneDesign.md</code>：说明场景路线、原创修改内容、使用的外部资源出处。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. 成员 4：UI、音效、报告与展示</h2>
+      <p>成员 4 负责“作品完整度和展示效果”。UI 和音效要让项目看起来像完整应用，而不是半成品 demo。</p>
+      <h3>8.1 工作内容</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>优先级</th>
+            <th>任务</th>
+            <th>详细说明</th>
+            <th>不能做的事</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>开始菜单</td>
+            <td>包括开始游戏、操作说明、退出程序。</td>
+            <td>不要私自改 Build Settings，交给组长接入。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>HUD</td>
+            <td>显示当前任务、倒计时、交互提示。</td>
+            <td>不要自己写第二套倒计时逻辑，只读取成员 1 的数据。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p0">P0 必做</span></td>
+            <td>结算界面</td>
+            <td>显示成功/失败、用时、评分、返回菜单。</td>
+            <td>不要自己判定成功失败，只监听成员 1 的状态。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p1">P1 重要</span></td>
+            <td>音效</td>
+            <td>警报声、按钮声、开门声、环境音、成功/失败提示音。</td>
+            <td>不要给同一个资源导入多份，统一放 <code>Audio/</code>。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p1">P1 重要</span></td>
+            <td>实验报告</td>
+            <td>整合题目立意、实现过程、操作说明、截图、成员分工、资源出处。</td>
+            <td>不要漏写外部资源来源。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p2">P2 加分</span></td>
+            <td>演示视频</td>
+            <td>录制 2-3 分钟完整流程视频。</td>
+            <td>不要只录编辑器窗口，最好录最终可执行程序。</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>8.2 UI 布局建议</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>位置</th>
+            <th>显示内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>左上角</td><td>当前任务：例如“恢复太空站电力”。</td></tr>
+          <tr><td>右上角</td><td>倒计时：例如“05:00”。</td></tr>
+          <tr><td>屏幕中央下方</td><td>交互提示：例如“按 E 使用控制台”。</td></tr>
+          <tr><td>开始菜单</td><td>开始游戏、操作说明、退出。</td></tr>
+          <tr><td>结算界面</td><td>成功/失败、用时、完成谜题数、评分。</td></tr>
+        </tbody>
+      </table>
+      <h3>8.3 成员 4 需要提交的内容</h3>
+      <ul>
+        <li><code>Assets/_Project/Scenes/UI_TestScene.unity</code></li>
+        <li><code>Assets/_Project/Scenes/MainMenu.unity</code></li>
+        <li><code>Assets/_Project/Scripts/UI/MainMenuUI.cs</code></li>
+        <li><code>Assets/_Project/Scripts/UI/HUDController.cs</code></li>
+        <li><code>Assets/_Project/Scripts/UI/ResultUI.cs</code></li>
+        <li><code>Assets/_Project/Prefabs/UI/MainMenuCanvas.prefab</code></li>
+        <li><code>Assets/_Project/Prefabs/UI/HUDCanvas.prefab</code></li>
+        <li><code>Assets/_Project/Prefabs/UI/ResultCanvas.prefab</code></li>
+        <li><code>Assets/_Project/Audio/</code>：音效文件。</li>
+        <li><code>Assets/_Project/Docs/ReportDraft.md</code> 或 <code>ReportDraft.docx</code>。</li>
+        <li><code>Assets/_Project/DemoScreenshots/</code>：运行截图。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>9. 四人互不冲突的接口约定</h2>
+      <p>为了保证并行开发，所有人只通过下面的接口协作，不互相改对方脚本。</p>
+      <h3>9.1 成员 2 调用成员 1</h3>
+      <pre>// 电力恢复完成
+GameManager.Instance.SolvePuzzle("PowerPuzzle");
+
+// 警报解除完成
+GameManager.Instance.SolvePuzzle("AlarmPuzzle");
+
+// 密码输入正确
+GameManager.Instance.SolvePuzzle("PasswordPuzzle");
+
+// 玩家进入逃生舱终点
+GameManager.Instance.EscapeSuccess();</pre>
+      <h3>9.2 成员 4 读取成员 1</h3>
+      <pre>// HUD 显示用
+string objective = ObjectiveManager.Instance.CurrentObjectiveText;
+float time = TimerManager.Instance.RemainingTime;
+
+// 结算显示用
+bool success = GameManager.Instance.IsSuccess;
+int solvedCount = GameManager.Instance.SolvedPuzzleCount;
+float finalTime = TimerManager.Instance.UsedTime;</pre>
+      <h3>9.3 成员 3 提供场景挂点</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>挂点名称</th>
+            <th>用途</th>
+            <th>接入人</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>PowerPuzzlePoint</code></td><td>放电力开关和能源模块</td><td>成员 2</td></tr>
+          <tr><td><code>AlarmConsolePoint</code></td><td>放警报解除控制台</td><td>成员 2</td></tr>
+          <tr><td><code>PasswordKeypadPoint</code></td><td>放逃生舱密码盘</td><td>成员 2</td></tr>
+          <tr><td><code>EscapeDoorPoint</code></td><td>放最终逃生门</td><td>成员 2</td></tr>
+          <tr><td><code>HUDCanvasPoint</code></td><td>需要世界空间 UI 时使用</td><td>成员 4</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>10. 并行开发时间安排</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>阶段</th>
+            <th>组长</th>
+            <th>成员 1</th>
+            <th>成员 2</th>
+            <th>成员 3</th>
+            <th>成员 4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第 0 天</td>
+            <td>建工程副本、建文件夹结构、复制主场景</td>
+            <td>熟悉原项目流程</td>
+            <td>熟悉原交互脚本</td>
+            <td>熟悉场景资源</td>
+            <td>熟悉 UI 和报告要求</td>
+          </tr>
+          <tr>
+            <td>第 1-2 天</td>
+            <td>检查每人测试场景是否能编译</td>
+            <td>做倒计时和任务系统</td>
+            <td>做 E 键交互、门、按钮</td>
+            <td>搭建场景路线和区域</td>
+            <td>做菜单、HUD 初版</td>
+          </tr>
+          <tr>
+            <td>第 3 天</td>
+            <td>第一次集成：能移动、能显示任务、能开一扇门</td>
+            <td>接入谜题状态</td>
+            <td>提交基础交互 prefab</td>
+            <td>提交场景布局副本</td>
+            <td>提交 HUD prefab</td>
+          </tr>
+          <tr>
+            <td>第 4-5 天</td>
+            <td>每日合并并打包测试</td>
+            <td>完成成功失败和评分</td>
+            <td>完成三类谜题</td>
+            <td>完成灯光和逃生舱</td>
+            <td>完成结算、音效、截图</td>
+          </tr>
+          <tr>
+            <td>第 6 天</td>
+            <td>最终打包、验收、准备备用演示</td>
+            <td>写逻辑说明</td>
+            <td>写交互说明</td>
+            <td>写场景说明和资源出处</td>
+            <td>整合报告、视频、PPT</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>11. 最终提交材料清单</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>提交内容</th>
+            <th>负责人</th>
+            <th>要求</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Windows 可执行程序</td>
+            <td>组长</td>
+            <td><code>.exe</code> 和 Data 文件夹，能在 Windows10/11 运行。</td>
+          </tr>
+          <tr>
+            <td>项目源代码</td>
+            <td>组长汇总，全体提供</td>
+            <td>包含 <code>Assets/_Project/</code> 下所有脚本、场景、prefab、资源。</td>
+          </tr>
+          <tr>
+            <td>主要场景文件</td>
+            <td>组长、成员 3</td>
+            <td><code>MainMenu.unity</code>、<code>CampaignA_Final.unity</code>。</td>
+          </tr>
+          <tr>
+            <td>实验报告 PDF</td>
+            <td>成员 4 整合，全体补充</td>
+            <td>至少包含题目立意、制作过程、技术方法、截图、成员分工、资源出处、附件。</td>
+          </tr>
+          <tr>
+            <td>操作说明</td>
+            <td>成员 4、成员 2</td>
+            <td>说明 WASD、鼠标、E、Tab、Esc 等操作。</td>
+          </tr>
+          <tr>
+            <td>运行截图和演示视频</td>
+            <td>成员 4</td>
+            <td>展示菜单、场景、交互、谜题、成功/失败结算。</td>
+          </tr>
+          <tr>
+            <td>成员分工说明</td>
+            <td>组长、成员 4</td>
+            <td>明确每人负责模块和提交成果。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>12. 最终验收标准</h2>
+      <ul>
+        <li><span class="badge p0">P0</span> Windows 上能启动，不闪退。</li>
+        <li><span class="badge p0">P0</span> 玩家能第一人称移动和转向。</li>
+        <li><span class="badge p0">P0</span> 有开始菜单、操作说明、退出按钮。</li>
+        <li><span class="badge p0">P0</span> 有倒计时和当前任务显示。</li>
+        <li><span class="badge p0">P0</span> 至少有三个交互谜题：电力、警报、密码。</li>
+        <li><span class="badge p0">P0</span> 谜题完成后有明确反馈：门打开、灯光变化、音效或 UI 提示。</li>
+        <li><span class="badge p0">P0</span> 有成功逃脱结算和倒计时失败结算。</li>
+        <li><span class="badge p1">P1</span> 场景有明显原创改造：控制台、逃生舱、警报灯、线索区等。</li>
+        <li><span class="badge p1">P1</span> 实验报告写明源项目来源、改造内容、资源出处和成员分工。</li>
+        <li><span class="badge p2">P2</span> 时间充足时尝试 OpenXR/PICO 分支，但不影响 Windows 主线提交。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>13. PICO 接入补充规范：提前预留，后期少返工</h2>
+      <div class="note">
+        <strong>补充目的：</strong>本章节不是要求现在立刻做 PICO 版本，而是要求各模块在开发 Windows Demo 时提前预留接口。这样后期接入 PICO/VR 头显时，主要替换玩家控制器、输入方式、射线来源和 UI 点击方式，而不是重写整个项目。
+      </div>
+      <div class="ok">
+        <strong>主线不变：</strong>Windows10/11 可运行程序仍然是主提交目标；PICO/头显 VR 作为加分分支，必须独立测试，不允许影响 Windows 主线版本。
+      </div>
+
+      <h3>13.1 总体原则</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>原则</th>
+            <th>具体要求</th>
+            <th>原因</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>先完成 Windows 主线</td>
+            <td>先保证能启动、能移动、能交互、能完成谜题、能成功/失败结算。</td>
+            <td>确保课程提交不被 PICO 适配风险影响。</td>
+          </tr>
+          <tr>
+            <td>输入与逻辑分离</td>
+            <td>不要把 <code>E</code> 键、鼠标点击、<code>Camera.main</code> 写死进门、按钮、密码盘等具体谜题脚本。</td>
+            <td>后期 PICO 只需要换输入来源，不需要重写谜题。</td>
+          </tr>
+          <tr>
+            <td>交互统一接口</td>
+            <td>所有可交互物体统一实现 <code>IInteractable</code>，由玩家交互器统一调用。</td>
+            <td>Windows 摄像机射线和 PICO 手柄射线可以共用同一套交互逻辑。</td>
+          </tr>
+          <tr>
+            <td>UI 预留 VR 版本</td>
+            <td>HUD 可以先做屏幕 UI，但菜单、密码盘、结算按钮等可点击界面要考虑 World Space Canvas。</td>
+            <td>方便后期用 PICO 手柄射线点击 UI。</td>
+          </tr>
+          <tr>
+            <td>PICO 独立分支</td>
+            <td>后期测试 PICO 时复制最终场景，单独建立 <code>PICO_TestScene</code>，不要直接改 <code>CampaignA_Final.unity</code>。</td>
+            <td>避免 SDK、Android 打包、XR 设置影响 Windows 主线。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>13.2 成员 1：游戏流程与任务系统</h3>
+      <p>成员 1 的 GameManager、TimerManager、ObjectiveManager 只负责游戏状态，不依赖任何具体输入设备。后期无论是 Windows 的 E 键，还是 PICO 手柄 Trigger，最终都应该调用同一套流程接口。</p>
+      <pre>// 成员 2 的交互模块完成谜题后调用
+GameManager.Instance.SolvePuzzle("PowerPuzzle");
+GameManager.Instance.SolvePuzzle("AlarmPuzzle");
+GameManager.Instance.SolvePuzzle("PasswordPuzzle");
+
+// 玩家进入逃生舱终点后调用
+GameManager.Instance.EscapeSuccess();
+
+// 倒计时结束或失败条件触发
+GameManager.Instance.GameFail("倒计时结束，逃脱失败");</pre>
+      <div class="warn">
+        <strong>不要这样做：</strong>不要在 GameManager 里直接检测键盘、鼠标或手柄输入。GameManager 只负责状态变化，不负责玩家怎么按键。
+      </div>
+
+      <h3>13.3 成员 2：交互系统必须预留 VR 输入</h3>
+      <p>成员 2 当前可以先实现 Windows 键鼠交互，但不要把交互逻辑写死为 <code>Input.GetKeyDown(KeyCode.E)</code>。推荐新增统一输入接口。</p>
+      <pre>public interface IInteractInput
+{
+    bool InteractPressed();
+}</pre>
+      <p>Windows 版本先用键盘实现：</p>
+      <pre>public class KeyboardInteractInput : MonoBehaviour, IInteractInput
+{
+    public bool InteractPressed()
+    {
+        return Input.GetKeyDown(KeyCode.E);
+    }
+}</pre>
+      <p>后期 PICO 版本只需要新增一个手柄输入实现，不需要修改门、按钮、开关、密码盘等具体谜题脚本。</p>
+      <pre>public class PicoInteractInput : MonoBehaviour, IInteractInput
+{
+    public bool InteractPressed()
+    {
+        // 后期在这里接入 PICO 手柄 Trigger / Grip / XR Input
+        return false;
+    }
+}</pre>
+
+      <h3>13.4 成员 2：所有可交互物体使用统一接口</h3>
+      <p>门、按钮、开关、密码盘、线索牌等物体统一实现 <code>IInteractable</code>，这样 Windows 和 PICO 可以共用同一套交互对象。</p>
+      <pre>public interface IInteractable
+{
+    void Interact();
+    string GetPromptText();
+}</pre>
+      <table>
+        <thead>
+          <tr>
+            <th>脚本</th>
+            <th>实现方式</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>DoorController</code></td>
+            <td>实现 <code>IInteractable</code></td>
+            <td>负责开门、关门、锁定、解锁，不负责检测玩家按键。</td>
+          </tr>
+          <tr>
+            <td><code>ButtonController</code></td>
+            <td>实现 <code>IInteractable</code></td>
+            <td>负责按钮按下反馈和调用谜题完成接口。</td>
+          </tr>
+          <tr>
+            <td><code>SwitchController</code></td>
+            <td>实现 <code>IInteractable</code></td>
+            <td>负责开关状态变化，不直接控制任务文本。</td>
+          </tr>
+          <tr>
+            <td><code>KeypadController</code></td>
+            <td>实现 <code>IInteractable</code> 或 World Space UI 点击</td>
+            <td>负责密码输入、清除、确认，密码正确后调用 <code>SolvePuzzle("PasswordPuzzle")</code>。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>13.5 成员 2：射线来源要可替换</h3>
+      <p>Windows 版可以用摄像机正前方射线：</p>
+      <pre>Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);</pre>
+      <p>但这段逻辑应该只放在 <code>PlayerInteractor</code> 或输入适配层里，不要让具体交互物体依赖 <code>Camera.main</code>。后期 PICO 版可能会改成手柄射线：</p>
+      <pre>Ray ray = new Ray(rightHandController.position, rightHandController.forward);</pre>
+      <div class="note">
+        <strong>核心要求：</strong>射线从哪里来，由玩家交互器决定；物体被射线选中后，只执行自己的 <code>Interact()</code> 方法。
+      </div>
+
+      <h3>13.6 成员 3：场景设计预留 PICO 使用空间</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>内容</th>
+            <th>要求</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>空间尺度</td>
+            <td>走廊、门口、控制台前方不要太窄，避免 VR 视角压迫。</td>
+          </tr>
+          <tr>
+            <td>站立点</td>
+            <td>电力室、控制室、逃生舱区域预留玩家站立观察点。</td>
+          </tr>
+          <tr>
+            <td>交互高度</td>
+            <td>按钮、开关、密码盘、线索牌高度尽量符合正常视线，不要全部放太低或太高。</td>
+          </tr>
+          <tr>
+            <td>挂点命名</td>
+            <td>保留清楚挂点，例如 <code>PowerPuzzlePoint</code>、<code>AlarmConsolePoint</code>、<code>PasswordKeypadPoint</code>、<code>EscapeDoorPoint</code>、<code>PlayerSpawnPoint</code>、<code>VRPlayerSpawnPoint</code>。</td>
+          </tr>
+          <tr>
+            <td>性能控制</td>
+            <td>不要堆太多高面数模型、实时灯光和高强度后处理；PICO 性能比电脑更敏感。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>13.7 成员 4：UI 预留 VR 版本</h3>
+      <p>成员 4 做 UI 时建议分为两类：HUD 信息和可点击 UI。</p>
+      <table>
+        <thead>
+          <tr>
+            <th>UI 类型</th>
+            <th>Windows 版本</th>
+            <th>PICO 预留方案</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HUD 信息</td>
+            <td>当前任务、倒计时、交互提示可以先用 Screen Space UI。</td>
+            <td>后期可改为跟随视野的 World Space Canvas。</td>
+          </tr>
+          <tr>
+            <td>菜单按钮</td>
+            <td>鼠标点击按钮。</td>
+            <td>预留 World Space Canvas，方便手柄射线点击。</td>
+          </tr>
+          <tr>
+            <td>密码盘</td>
+            <td>鼠标左键或 E 键交互。</td>
+            <td>建议做成世界空间面板，后期可用 PICO 手柄射线点击数字。</td>
+          </tr>
+          <tr>
+            <td>结算界面</td>
+            <td>显示成功/失败、用时、评分、返回菜单。</td>
+            <td>保留 VR 可点击按钮方案。</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>UI 不要自己判断成功失败，只读取成员 1 的状态：</p>
+      <pre>ObjectiveManager.Instance.CurrentObjectiveText;
+TimerManager.Instance.RemainingTime;
+GameManager.Instance.IsSuccess;
+GameManager.Instance.SolvedPuzzleCount;</pre>
+
+      <h3>13.8 组长：PICO 分支管理要求</h3>
+      <p>组长后期接 PICO 时，必须单独建立测试文件夹和测试场景，不直接修改最终 Windows 主线场景。</p>
+      <pre>Assets/_Project/
+  Scenes/
+    PICO_TestScene.unity
+  Scripts/
+    VR/
+  Prefabs/
+    VR/</pre>
+      <h4>推荐接入流程</h4>
+      <ol>
+        <li>先完成 Windows 主线版本。</li>
+        <li>复制 <code>CampaignA_Final.unity</code> 为 <code>PICO_TestScene.unity</code>。</li>
+        <li>单独导入或启用 OpenXR / PICO 相关配置。</li>
+        <li>替换 Player 为 XR Rig / VR Player。</li>
+        <li>替换输入层：E 键改为手柄 Trigger / Grip。</li>
+        <li>替换射线来源：摄像机射线改为手柄射线或 XR Ray Interactor。</li>
+        <li>测试手柄能否触发门、按钮、开关、密码盘。</li>
+        <li>如果 PICO 打包失败，保留 Windows 主线版本作为最终提交。</li>
+      </ol>
+
+      <h3>13.9 PICO 分支最低验收目标</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>优先级</th>
+            <th>验收内容</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge p0">P0</span></td>
+            <td>Windows 主线不受影响</td>
+            <td>PICO 分支失败也不能破坏 Windows 可执行程序。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p1">P1</span></td>
+            <td>能进入太空站场景</td>
+            <td>头显中可以正常看到场景。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p1">P1</span></td>
+            <td>头显视角正常</td>
+            <td>转头能观察环境，不再依赖鼠标视角。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p1">P1</span></td>
+            <td>手柄射线可指向物体</td>
+            <td>能选中门、按钮、控制台等交互对象。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p2">P2</span></td>
+            <td>Trigger 触发 1-2 个交互</td>
+            <td>例如开门、按按钮、解除一个谜题。</td>
+          </tr>
+          <tr>
+            <td><span class="badge p2">P2</span></td>
+            <td>完整 PICO 流程</td>
+            <td>时间充足时再尝试完整谜题流程和 APK 打包。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn">
+        <strong>最终提醒：</strong>现在开发 Windows Demo 时，只要做到“逻辑和输入分离”，后期接 PICO 就会简单很多。不要为了当前省事，把 E 键、鼠标、<code>Camera.main</code> 全部写死进每个谜题脚本里，否则后期迁移会大量返工。
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    本文件用于课程项目分工与开发管理。已加入 PICO 接入补充规范，建议打印或发给组员确认后执行。
+  </footer>
+</body>
+</html>

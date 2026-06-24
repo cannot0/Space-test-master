@@ -1,0 +1,1 @@
+﻿ROOT=D:\Unity\Projects\Space-test-master TEMP=D:\Unity\Projects\Space-test-master\.codex_tmp TMP=D:\Unity\Projects\Space-test-master\.codex_tmp LIBRARY_EXISTS=True GIT_EXISTS=False

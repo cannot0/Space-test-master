@@ -1,0 +1,14 @@
+﻿UNITY_VERSION=2019.3.7f1
+RUNTIME_COMPILE=PASS
+EDITOR_COMPILE=PASS
+MODIFIED=Assets/_Project/Editor/InteractionTestSceneBuilder.cs
+ADDED=Assets/_Project/Scripts/InteractionTest/SimpleTestPlayerController.cs and .meta
+MANAGERS=Created as root GameObjects
+PLAYER=CharacterController + PlayerInteractor + KeyboardInteractInput + SimpleTestPlayerController
+CAMERA=Player child; localPosition (0,1.6,0); localRotation identity; bound to PlayerInteractor
+CONTROLS=WASD, mouse look, E interact, Esc unlock, click lock
+SCENE_NOT_REGENERATED=Use Unity menu Tools > Space Station > Create Interaction Test Scene
+PROJECT_SETTINGS_MODIFIED=NO
+BUILD_SETTINGS_MODIFIED=NO
+PACKAGES_MODIFIED=NO
+SOURCE_SCENES_MODIFIED=NO
