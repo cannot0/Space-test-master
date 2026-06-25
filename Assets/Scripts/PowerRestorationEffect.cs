@@ -37,6 +37,16 @@ public class PowerRestorationEffect : MonoBehaviour
     [SerializeField]
     private Color corridorLightColor = new Color(0.9f, 0.95f, 1f, 1f);
 
+    [Header("Room Lights")]
+    [SerializeField]
+    private bool createRoomLights = true;
+    [SerializeField]
+    private float roomLightIntensity = 10f;
+    [SerializeField]
+    private Color roomLightColor = new Color(0.9f, 0.95f, 1f, 1f);
+    [SerializeField]
+    private float roomLightRange = 300f;
+
     // Lights to brighten (dim area lights)
     private LightData[] dimLights;
     // Alarm lights (red spot lights)
@@ -45,6 +55,8 @@ public class PowerRestorationEffect : MonoBehaviour
     private GameObject[] disabledLightGroups;
     // Created corridor lights
     private System.Collections.Generic.List<Light> createdCorridorLights = new System.Collections.Generic.List<Light>();
+    // Created room lights
+    private System.Collections.Generic.List<Light> createdRoomLights = new System.Collections.Generic.List<Light>();
 
     private bool hasRestored;
 
@@ -189,6 +201,13 @@ public class PowerRestorationEffect : MonoBehaviour
             CreateCorridorLights();
         }
 
+        // Create room lights
+        if (createRoomLights)
+        {
+            Debug.Log("[PowerRestoration] Creating room lights...");
+            CreateRoomLights();
+        }
+
         // Start fade coroutine
         Debug.Log("[PowerRestoration] Starting light fade...");
         StartCoroutine(FadeLights());
@@ -246,6 +265,81 @@ public class PowerRestorationEffect : MonoBehaviour
         CreateLightGroup(corridorParent.transform, "Corridor02", corridor2Positions, lightRange);
 
         Debug.Log($"[PowerRestoration] Created {corridor1Positions.Length + corridor2Positions.Length} corridor lights.");
+    }
+
+    private void CreateRoomLights()
+    {
+        // Create a parent object for room lights
+        GameObject roomParent = new GameObject("PowerRoom_RoomLights");
+
+        // Room_02: 4 lights at corners (diagonal specified, remaining calculated)
+        // Diagonal 1: (12.96, 4.825, -24.7)
+        // Diagonal 2: (28.305, 5.062, -41.7)
+        // Other corners: (12.96, _, -41.7) and (28.305, _, -24.7)
+        // Average Y: (4.825 + 5.062) / 2 = 4.9435
+        Vector3[] room2Positions = new Vector3[]
+        {
+            new Vector3(12.96f, 4.825f, -24.7f),
+            new Vector3(28.305f, 5.062f, -41.7f),
+            new Vector3(12.96f, 4.9435f, -41.7f),
+            new Vector3(28.305f, 4.9435f, -24.7f),
+        };
+        string[] room2Names = new string[]
+        {
+            "Room_02_DiagonalA",
+            "Room_02_DiagonalB",
+            "Room_02_CornerC",
+            "Room_02_CornerD",
+        };
+
+        // Room_03: 5 lights (2 diagonal corners + 2 calculated corners + center)
+        // Diagonal 1: (28.382, 6.03, 38.05)
+        // Diagonal 2: (9.48, 6.03, 24.59)
+        // Other corners: (28.382, _, 24.59) and (9.48, _, 38.05)
+        // Center: (19.25, 6.03, 31.94)
+        Vector3[] room3Positions = new Vector3[]
+        {
+            new Vector3(28.382f, 6.03f, 38.05f),
+            new Vector3(9.48f, 6.03f, 24.59f),
+            new Vector3(28.382f, 6.03f, 24.59f),
+            new Vector3(9.48f, 6.03f, 38.05f),
+            new Vector3(19.25f, 6.03f, 31.94f),
+        };
+        string[] room3Names = new string[]
+        {
+            "Room_03_DiagonalA",
+            "Room_03_DiagonalB",
+            "Room_03_CornerC",
+            "Room_03_CornerD",
+            "Room_03_Center",
+        };
+
+        // Create all room lights
+        CreateRoomLightGroup(roomParent.transform, "Room_02", room2Positions, room2Names);
+        CreateRoomLightGroup(roomParent.transform, "Room_03", room3Positions, room3Names);
+
+        Debug.Log($"[PowerRestoration] Created {room2Positions.Length + room3Positions.Length} room lights.");
+    }
+
+    private void CreateRoomLightGroup(Transform parent, string groupName, Vector3[] positions, string[] names)
+    {
+        GameObject group = new GameObject(groupName);
+        group.transform.SetParent(parent);
+
+        for (int i = 0; i < positions.Length; i++)
+        {
+            GameObject lightObj = new GameObject(names[i]);
+            lightObj.transform.SetParent(group.transform);
+            lightObj.transform.position = positions[i];
+
+            Light light = lightObj.AddComponent<Light>();
+            light.type = LightType.Point;
+            light.color = roomLightColor;
+            light.intensity = roomLightIntensity;
+            light.range = roomLightRange;
+
+            createdRoomLights.Add(light);
+        }
     }
 
     private void CreateLightGroup(Transform parent, string groupName, Vector3[] positions, float range)
