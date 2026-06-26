@@ -17,9 +17,9 @@ public class SwitchVisualBuilder : MonoBehaviour
     [SerializeField]
     private Color frameColor = new Color(0.3f, 0.3f, 0.35f, 1f);       // Light gray
     [SerializeField]
-    private Color indicatorColor = new Color(0.1f, 0.6f, 0.9f, 1f);    // Blue accent
+    private Color indicatorColor = new Color(0.9f, 0.15f, 0.1f, 1f);   // Red accent
     [SerializeField]
-    private Color glowColor = new Color(0.2f, 0.9f, 0.4f, 1f);         // Green glow
+    private Color glowColor = new Color(0.9f, 0.2f, 0.1f, 1f);         // Red glow
     [SerializeField]
     private Color labelColor = new Color(1f, 1f, 1f, 1f);              // White
 
@@ -286,11 +286,17 @@ public class SwitchVisualBuilder : MonoBehaviour
         Renderer renderer = obj.GetComponent<Renderer>();
         if (renderer != null)
         {
-            // Use Standard shader for better visuals
-            Material mat = new Material(Shader.Find("Standard"));
-            mat.color = color;
+            // Use HDRP/Lit shader for HDRP compatibility
+            Shader hdrpShader = Shader.Find("HDRP/Lit");
+            if (hdrpShader == null)
+            {
+                hdrpShader = Shader.Find("Standard"); // fallback
+            }
+            Material mat = new Material(hdrpShader);
+            mat.SetColor("_BaseColor", color);
+            mat.SetColor("_Color", color);
             mat.SetFloat("_Metallic", 0.7f);
-            mat.SetFloat("_Glossiness", 0.8f);
+            mat.SetFloat("_Smoothness", 0.8f);
             renderer.material = mat;
         }
     }

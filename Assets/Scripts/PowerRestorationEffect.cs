@@ -47,6 +47,11 @@ public class PowerRestorationEffect : MonoBehaviour
     [SerializeField]
     private float roomLightRange = 300f;
 
+    [Header("Scene Extra Lights")]
+    [Tooltip("Scene lights to enable when power is restored")]
+    [SerializeField]
+    private GameObject[] extraSceneLights;
+
     // Lights to brighten (dim area lights)
     private LightData[] dimLights;
     // Alarm lights (red spot lights)
@@ -208,6 +213,9 @@ public class PowerRestorationEffect : MonoBehaviour
             CreateRoomLights();
         }
 
+        // Enable extra scene lights
+        EnableExtraSceneLights();
+
         // Start fade coroutine
         Debug.Log("[PowerRestoration] Starting light fade...");
         StartCoroutine(FadeLights());
@@ -227,6 +235,20 @@ public class PowerRestorationEffect : MonoBehaviour
             {
                 group.SetActive(true);
                 Debug.Log($"[PowerRestoration] Activated light group: {group.name}");
+            }
+        }
+    }
+
+    private void EnableExtraSceneLights()
+    {
+        if (extraSceneLights == null) return;
+
+        foreach (GameObject lightObj in extraSceneLights)
+        {
+            if (lightObj != null && !lightObj.activeSelf)
+            {
+                lightObj.SetActive(true);
+                Debug.Log($"[PowerRestoration] Enabled extra scene light: {lightObj.name}");
             }
         }
     }
